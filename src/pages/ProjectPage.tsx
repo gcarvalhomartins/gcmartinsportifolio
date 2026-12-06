@@ -1,0 +1,193 @@
+import { Component, Suspense, useEffect, type ReactNode } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { useI18n } from '@/shared/i18n'
+import { Chip, Icon, Reveal, StatusBadge } from '@/shared/ui'
+import { FlowDiagram, projectBySlug, projects } from '@/entities/project'
+import { demos } from './demos/registry'
+
+/** Evita que um erro dentro de uma demo derrube a página inteira. */
+class DemoBoundary extends Component<{ children: ReactNode; label: string }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (this.state.failed) {
+      return <p className="rounded-xl border border-white/10 p-6 text-sm text-ice-300">{this.props.label}</p>
+    }
+    return this.props.children
+  }
+}
+
+function DemoFallback() {
+  return (
+    <div className="flex h-72 items-center justify-center rounded-2xl border border-white/10 bg-navy-800/40" role="status">
+      <span className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-accent" />
+    </div>
+  )
+}
+
+export function ProjectPage() {
+  const { slug } = useParams()
+  const { t, ui } = useI18n()
+  const project = projectBySlug(slug)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [slug])
+
+  useEffect(() => {
+    if (project) document.title = `${t(project.name)} | Gabriel Martins`
+  }, [project, t])
+
+  if (!project) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-navy-900 px-5 text-center text-white">
+        <p>{ui.projects.notFound}</p>
+        <Link to="/" className="btn btn-primary">
+          {ui.projects.back}
+        </Link>
+      </div>
+    )
+  }
+
+  const Demo = demos[project.slug]
+  const idx = projects.findIndex((p) => p.slug === project.slug)
+  const next = projects[(idx + 1) % projects.length]
+
+  return (
+    <>
+      {/* topo escuro */}
+      <section className="bg-navy-900 pb-10 pt-28 text-white">
+        <div className="mx-auto max-w-page px-5 sm:px-8">
+          <Link to="/" state={{ scrollTo: 'projects' }} className="inline-flex items-center gap-2 text-sm text-ice-300 hover:text-white">
+            <Icon name="arrowLeft" size={16} />
+            {ui.projects.back}
+          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <StatusBadge status={project.status} label={ui.status[project.status]} />
+            {project.categories.map((c) => (
+              <Chip key={c} tone="dark">
+                {ui.category[c]}
+              </Chip>
+            ))}
+          </div>
+          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{t(project.name)}</h1>
+          <p className="mt-4 max-w-2xl text-lg text-ice-300">{t(project.tagline)}</p>
+        </div>
+      </section>
+
+      {/* demo */}
+      <section className="bg-navy-900 pb-20 text-white" aria-labelledby="demo-title">
+        <div className="mx-auto max-w-page px-5 sm:px-8">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="demo-title" className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+              {ui.projects.demoTitle}
+            </h2>
+            <p className="text-xs text-slate2-400">{ui.projects.demoNote}</p>
+          </div>
+          {Demo ? (
+            <DemoBoundary label={ui.projects.notFound}>
+              <Suspense fallback={<DemoFallback />}>
+                <Demo />
+              </Suspense>
+            </DemoBoundary>
+          ) : null}
+        </div>
+      </section>
+
+      {/* visão geral */}
+      <section className="bg-white py-16 text-navy-900 sm:py-24">
+        <div className="mx-auto grid max-w-page gap-12 px-5 sm:px-8 lg:grid-cols-[1.5fr_1fr]">
+          <Reveal>
+            <h2 className="text-2xl font-semibold tracking-tight">{ui.projects.overview}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-slate2-600">{t(project.summary)}</p>
+
+            <h3 className="mt-10 text-xl font-semibold tracking-tight">{ui.projects.highlights}</h3>
+            <ul className="mt-4 space-y-3">
+              {project.highlights.map((h, i) => (
+                <li key={i} className="flex gap-3 leading-relaxed text-slate2-600">
+                  <Icon name="check" size={18} className="mt-1 shrink-0 text-accent-strong" />
+                  <span>{t(h)}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal>
+            <aside className="rounded-2xl border border-ice-200 bg-ice-50 p-6">
+              <dl className="space-y-5 text-sm">
+                <div>
+                  <dt className="font-semibold uppercase tracking-wider text-slate2-500">{ui.projects.role}</dt>
+                  <dd className="mt-1.5 text-base text-navy-900">{t(project.role)}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold uppercase tracking-wider text-slate2-500">{ui.projects.status}</dt>
+                  <dd className="mt-1.5">
+                    <StatusBadge status={project.status} label={ui.status[project.status]} />
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold uppercase tracking-wider text-slate2-500">{ui.projects.stack}</dt>
+                  <dd className="mt-2 flex flex-wrap gap-1.5">
+                    {project.stack.map((s) => (
+                      <Chip key={s}>{s}</Chip>
+                    ))}
+                  </dd>
+                </div>
+                {project.repos && (
+                  <div>
+                    <dt className="font-semibold uppercase tracking-wider text-slate2-500">{ui.projects.repo}</dt>
+                    <dd className="mt-2 flex flex-col gap-2">
+                      {project.repos.map((r) => (
+                        <a
+                          key={r.url}
+                          href={r.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 break-all font-medium text-accent-strong hover:underline"
+                        >
+                          <Icon name="github" size={16} />
+                          {r.label}
+                          <Icon name="external" size={14} />
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </aside>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* arquitetura */}
+      <section className="bg-ice-50 py-16 text-navy-900 sm:py-20">
+        <div className="mx-auto max-w-page px-5 sm:px-8">
+          <div className="mb-6 flex flex-wrap items-baseline gap-3">
+            <h2 className="text-2xl font-semibold tracking-tight">{ui.projects.architecture}</h2>
+            {project.illustrative && <span className="text-xs font-medium text-slate2-500">· {ui.projects.illustrative}</span>}
+          </div>
+          <FlowDiagram steps={project.flow} />
+        </div>
+      </section>
+
+      {/* próximo */}
+      <section className="bg-navy-900 py-12 text-white">
+        <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-5 sm:px-8">
+          <Link to="/" state={{ scrollTo: 'projects' }} className="btn btn-outline">
+            <Icon name="arrowLeft" size={16} />
+            {ui.projects.title}
+          </Link>
+          <Link to={`/projetos/${next.slug}`} className="group flex items-center gap-3 text-right">
+            <span>
+              <span className="block text-xs uppercase tracking-wider text-slate2-400">{ui.projects.next}</span>
+              <span className="block text-base font-medium text-white">{t(next.name)}</span>
+            </span>
+            <Icon name="arrowRight" className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,29 @@
+node_modules
+dist
+.env
+.env.*
+*.local
+.DS_Store
+
+# Repositórios de projetos (têm .git/node_modules próprios; não fazem parte do site)
+/Banco_Digital_KM/
+/Urna-Eletronica/
+/api_livros_java/
+/diflen_votation/
+/emi_mobile/
+/estacao_meteorologica_inteligente/
+/etl-manager/
+/solo_fitt/
+
+# Originais pesados (as versões otimizadas ficam em public/img)
+/hero.jpg
+/image.png
+/loading.gif
+/*.gif
+/68577454.jpg
+/emi-projeto.png
+/solo-fitt-logo.png
+/logo.png
+
+# Config local do Claude Code
+/.claude/
