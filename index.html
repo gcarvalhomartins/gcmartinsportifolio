@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="splash-active">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B1220" />
+    <meta name="theme-color" content="#060B16" />
+    <style>html,body{margin:0;background:#060B16}</style>
     <title>Gabriel Martins | Desenvolvedor Full Stack e Forward Deployed Engineer</title>
     <meta
       name="description"
@@ -48,14 +49,20 @@
   </head>
   <body>
     <div id="root">
-      <!-- Conteúdo estático para buscadores e pré-visualizações; o React substitui ao carregar. -->
-      <main style="background:#060B16;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;padding:2rem">
+      <!-- Primeira pintura: mesma tela da abertura (o React assume em seguida). -->
+      <div style="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#060B16">
+        <span style="display:flex;align-items:center;justify-content:center;width:88px;height:88px;border-radius:22px;background:linear-gradient(135deg,#3DE3FF,#4C86FF);color:#060B16;font:800 38px system-ui,sans-serif;box-shadow:0 0 60px 8px rgba(76,134,255,.35)">GM</span>
+        <div style="margin-top:32px;width:160px;height:3px;border-radius:3px;background:rgba(255,255,255,.1)"></div>
+        <p style="margin:16px 0 0;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A99B3">Carregando</p>
+      </div>
+      <!-- Conteúdo para buscadores e leitores de tela, escondido visualmente; o React substitui ao carregar. -->
+      <main style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">
         <h1>Gabriel Martins — Forward Deployed Engineer e Desenvolvedor Full Stack</h1>
         <p>
           Analista de sistemas e desenvolvedor full stack em Sinop, MT. Golang, TypeScript, React, AWS, PostgreSQL e
           integrações com SAP.
         </p>
-        <p><a href="https://github.com/gcarvalhomartins" style="color:#3DE3FF">GitHub</a></p>
+        <p><a href="https://github.com/gcarvalhomartins">GitHub</a></p>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>

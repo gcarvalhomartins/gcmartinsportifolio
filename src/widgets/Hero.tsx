@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useI18n } from '@/shared/i18n'
 import { Icon } from '@/shared/ui'
 import { heroTech, pitch, profile } from '@/shared/content/profile'
@@ -11,12 +12,32 @@ const techBadges: Record<string, string> = {
   AWS: 'bg-[#FF9900] text-navy-950',
 }
 const badgePos = ['left-0 top-[30%]', 'right-0 top-[16%]', 'left-3 top-[58%]', 'right-1 top-[46%]']
+// quanto cada selo acompanha o mouse (px em x e y); valores e sinais diferentes dão profundidade
+const badgeDrift: [number, number][] = [
+  [26, 14],
+  [-22, 18],
+  [18, -16],
+  [-28, 12],
+]
 
 const socialLink = 'inline-flex items-center gap-2 text-ice-200 transition-colors hover:text-accent'
 
 export function Hero() {
   const { t, ui } = useI18n()
   const goTo = useGoToSection()
+  const figure = useRef<HTMLElement>(null)
+
+  /** Guarda a posição do mouse (-1..1) no retrato; os selos usam isso para se deslocar um pouco. */
+  const trackPointer = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' || !figure.current) return
+    const r = figure.current.getBoundingClientRect()
+    figure.current.style.setProperty('--mx', String(((e.clientX - r.left) / r.width) * 2 - 1))
+    figure.current.style.setProperty('--my', String(((e.clientY - r.top) / r.height) * 2 - 1))
+  }
+  const resetPointer = () => {
+    figure.current?.style.setProperty('--mx', '0')
+    figure.current?.style.setProperty('--my', '0')
+  }
 
   return (
     <section id="top" className="relative isolate overflow-hidden">
@@ -71,13 +92,19 @@ export function Hero() {
         </div>
 
         {/* retrato recortado sobre um disco azul, com selos coloridos */}
-        <figure className="animate-fade-up relative z-10 mx-auto w-full max-w-sm self-end [animation-delay:140ms] lg:ml-auto lg:max-w-[28rem]">
+        <figure
+          ref={figure}
+          onPointerMove={trackPointer}
+          onPointerLeave={resetPointer}
+          className="animate-fade-up relative z-10 mx-auto w-full max-w-sm self-end [animation-delay:140ms] lg:ml-auto lg:max-w-[28rem]"
+          style={{ '--mx': 0, '--my': 0 } as React.CSSProperties}
+        >
           <div
             aria-hidden
-            className="absolute left-1/2 top-[4%] aspect-square w-[96%] -translate-x-1/2 rounded-full shadow-[0_0_80px_-20px_rgba(76,134,255,.7)]"
+            className="absolute left-1/2 top-[4%] aspect-square w-[96%] -translate-x-1/2 rounded-full shadow-[0_0_70px_-24px_rgba(76,134,255,.45)]"
             style={{
               background:
-                'radial-gradient(circle at 28% 22%, #7CF0FF 0%, #3DA8FF 22%, #4C86FF 42%, #2A4FC4 66%, #14275F 88%, #0C1738 100%)',
+                'radial-gradient(circle at 28% 22%, #2A63C9 0%, #1D4AA3 26%, #143585 50%, #0E2562 74%, #0A1743 100%)',
             }}
           />
           <img
@@ -91,11 +118,19 @@ export function Hero() {
             className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,#000_86%,transparent)]"
           />
           {heroTech.filter((x) => x in techBadges).map((tech, i) => (
+            // o wrapper se desloca com o mouse (suave); o selo interno cresce ao passar o mouse sobre ele
             <span
               key={tech}
-              className={`absolute hidden rounded-full px-4 py-1.5 font-mono text-xs font-bold shadow-lg shadow-black/30 sm:block ${techBadges[tech]} ${badgePos[i]}`}
+              className={`absolute hidden transition-transform duration-300 ease-out motion-reduce:transform-none sm:block ${badgePos[i]}`}
+              style={{
+                transform: `translate(calc(var(--mx) * ${badgeDrift[i][0]}px), calc(var(--my) * ${badgeDrift[i][1]}px))`,
+              }}
             >
-              {tech}
+              <span
+                className={`block cursor-default rounded-full px-4 py-1.5 font-mono text-xs font-bold shadow-lg shadow-black/40 ring-1 ring-white/30 transition-transform duration-200 hover:scale-110 ${techBadges[tech]}`}
+              >
+                {tech}
+              </span>
             </span>
           ))}
         </figure>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '@/shared/i18n'
 import { Icon } from '@/shared/ui'
+import { LogoMark } from '@/shared/ui/LogoMark'
 import { profile } from '@/shared/content/profile'
 import { sections, useGoToSection, useGoTop } from './nav'
 
@@ -36,9 +37,7 @@ export function Header() {
           }}
           aria-label="Gabriel Martins"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accent-strong text-sm font-extrabold text-navy-950">
-            GM
-          </span>
+          <LogoMark size={32} />
           <span className="hidden text-sm font-bold sm:block">Gabriel Martins</span>
         </Link>
 

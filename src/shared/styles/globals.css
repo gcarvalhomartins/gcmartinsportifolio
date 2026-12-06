@@ -118,6 +118,29 @@
   background: radial-gradient(circle, rgba(61, 227, 255, 0.4), transparent 68%);
 }
 
+/*
+ * Abertura: enquanto a tela de carregamento está ativa, a página fica parada e sem rolagem;
+ * ao remover a classe, todas as animações de entrada começam juntas.
+ */
+.splash-active {
+  overflow: hidden;
+}
+.splash-active .animate-fade-up,
+.splash-active .animate-page-in {
+  animation-play-state: paused;
+}
+@keyframes splash-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.splash-bar {
+  animation: splash-bar 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(14px);

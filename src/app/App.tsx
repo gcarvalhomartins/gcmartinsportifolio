@@ -4,6 +4,7 @@ import { I18nProvider } from '@/shared/i18n'
 import { HomePage } from '@/pages/HomePage'
 import { Footer } from '@/widgets/Footer'
 import { Header } from './Header'
+import { Splash } from './Splash'
 
 // A página de projeto (e suas demos) só carrega quando necessária.
 const ProjectPage = lazy(() => import('@/pages/ProjectPage').then((m) => ({ default: m.ProjectPage })))
@@ -63,6 +64,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <I18nProvider>
+      <Splash />
       <HashRouter>
         <ScrollProgress />
         <Header />
