@@ -13,9 +13,9 @@ export function FlowDiagram({ steps }: { steps: FlowStep[] }) {
               <Icon name="arrowRight" size={18} className="rotate-90 md:rotate-0" />
             </li>
           )}
-          <li className="flex-1 rounded-xl border border-ice-200 bg-white px-4 py-4 text-center">
-            <p className="text-sm font-semibold text-navy-900">{s.label}</p>
-            {s.sub && <p className="mt-1 font-mono text-xs text-slate2-500">{s.sub}</p>}
+          <li className="flex-1 card px-4 py-4 text-center">
+            <p className="text-sm font-bold text-white">{s.label}</p>
+            {s.sub && <p className="mt-1 font-mono text-xs text-slate2-400">{s.sub}</p>}
           </li>
         </Fragment>
       ))}

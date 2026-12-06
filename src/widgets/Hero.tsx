@@ -3,81 +3,112 @@ import { Icon } from '@/shared/ui'
 import { heroTech, pitch, profile } from '@/shared/content/profile'
 import { useGoToSection } from '@/app/nav'
 
+/** Selos de tecnologia ao redor do retrato (cor própria no fundo). */
+const techBadges: Record<string, string> = {
+  Golang: 'bg-[#00ADD8] text-navy-950',
+  TypeScript: 'bg-[#3178C6] text-white',
+  React: 'bg-[#61DAFB] text-navy-950',
+  AWS: 'bg-[#FF9900] text-navy-950',
+}
+const badgePos = ['left-0 top-[30%]', 'right-0 top-[16%]', 'left-3 top-[58%]', 'right-1 top-[46%]']
+
+const socialLink = 'inline-flex items-center gap-2 text-ice-200 transition-colors hover:text-accent'
+
 export function Hero() {
   const { t, ui } = useI18n()
   const goTo = useGoToSection()
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy-900 text-white">
-      {/* fundo: grade sutil + brilho radial, só CSS */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 opacity-60"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(124,180,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(124,180,255,.06) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-          maskImage: 'radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%)',
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full opacity-40 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #2A4380 0%, transparent 70%)' }}
-      />
-
-      <div className="mx-auto grid min-h-[100svh] max-w-page items-center gap-12 px-5 pb-20 pt-28 sm:px-8 lg:grid-cols-[1.25fr_0.75fr]">
-        <div className="animate-fade-up">
-          <p className="mb-5 text-sm font-medium tracking-wide text-accent">{ui.hero.hello}</p>
-          <h1 className="text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-            {profile.name}
+    <section id="top" className="relative isolate overflow-hidden">
+      <div className="mx-auto grid max-w-page items-end gap-10 px-6 pt-28 lg:min-h-[100svh] lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:pt-32">
+        <div className="relative z-10 pb-6 lg:pb-[clamp(6rem,10vw,9rem)]">
+          <p className="eyebrow animate-fade-up">{profile.name}</p>
+          <h1 className="animate-fade-up mt-6 text-[2.1rem] font-extrabold uppercase leading-[1.04] [animation-delay:90ms] sm:text-5xl lg:text-[3.25rem]">
+            <span className="text-neon">Forward Deployed Engineer (FDE)</span>
+            <br />
+            {ui.hero.role2}
           </h1>
-          <p className="mt-5 text-xl font-medium text-ice-200 sm:text-2xl">{ui.hero.role}</p>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-ice-300 sm:text-lg">{t(pitch)}</p>
+          <p className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-ice-300 [animation-delay:180ms] sm:text-lg">{t(pitch)}</p>
 
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="tech">
-            {heroTech.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-full border border-white/15 px-3 py-1 font-mono text-xs text-ice-200"
-              >
-                {tech}
+          <ul className="animate-fade-up mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm [animation-delay:260ms]">
+            <li>
+              <a className={socialLink} href={profile.github} target="_blank" rel="noopener noreferrer">
+                <Icon name="github" size={18} /> GitHub
+              </a>
+            </li>
+            {profile.linkedin && (
+              <li>
+                <a className={socialLink} href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  <Icon name="linkedin" size={18} /> LinkedIn
+                </a>
               </li>
-            ))}
+            )}
+            {profile.discord && (
+              <li>
+                <a className={socialLink} href={profile.discord} target="_blank" rel="noopener noreferrer">
+                  <Icon name="discord" size={18} /> Discord
+                </a>
+              </li>
+            )}
+            {profile.youtube && (
+              <li>
+                <a className={socialLink} href={profile.youtube} target="_blank" rel="noopener noreferrer">
+                  <Icon name="youtube" size={18} /> YouTube
+                </a>
+              </li>
+            )}
           </ul>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="animate-fade-up mt-9 flex flex-wrap items-center gap-3 [animation-delay:340ms]">
             <button type="button" className="btn btn-primary" onClick={() => goTo('projects')}>
               {ui.hero.ctaProjects}
-              <Icon name="arrowRight" size={16} />
+              <Icon name="arrowRight" size={16} className="rotate-90" />
             </button>
-            <button type="button" className="btn btn-outline" onClick={() => goTo('contact')}>
+            <a className="btn btn-outline" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
               {ui.hero.ctaContact}
-            </button>
-          </div>
-
-          <p className="mt-10 flex items-center gap-2 text-sm text-slate2-400">
-            <Icon name="pin" size={16} />
-            {ui.hero.location}
-          </p>
-        </div>
-
-        <div className="mx-auto w-full max-w-xs animate-fade-up [animation-delay:120ms] lg:max-w-sm">
-          <div className="relative">
-            <div aria-hidden className="absolute -inset-3 rounded-[2rem] border border-white/10" />
-            <img
-              src={`${import.meta.env.BASE_URL}${profile.photo}`}
-              width={460}
-              height={460}
-              alt={profile.name}
-              // React 18 ainda não conhece `fetchPriority`; o atributo em minúsculas funciona.
-              {...({ fetchpriority: 'high' } as Record<string, string>)}
-              decoding="async"
-              className="relative aspect-square w-full rounded-[1.6rem] object-cover shadow-2xl shadow-black/40"
-            />
+            </a>
           </div>
         </div>
+
+        {/* retrato recortado sobre um disco azul, com selos coloridos */}
+        <figure className="animate-fade-up relative z-10 mx-auto w-full max-w-sm self-end [animation-delay:140ms] lg:ml-auto lg:max-w-[28rem]">
+          <div
+            aria-hidden
+            className="absolute left-1/2 top-[4%] aspect-square w-[96%] -translate-x-1/2 rounded-full shadow-[0_0_80px_-20px_rgba(76,134,255,.7)]"
+            style={{
+              background:
+                'radial-gradient(circle at 28% 22%, #7CF0FF 0%, #3DA8FF 22%, #4C86FF 42%, #2A4FC4 66%, #14275F 88%, #0C1738 100%)',
+            }}
+          />
+          <img
+            src={`${import.meta.env.BASE_URL}${profile.photo}`}
+            width={640}
+            height={932}
+            alt={profile.name}
+            // React 18 ainda não conhece `fetchPriority`; o atributo em minúsculas funciona.
+            {...({ fetchpriority: 'high' } as Record<string, string>)}
+            decoding="async"
+            className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,#000_86%,transparent)]"
+          />
+          {heroTech.filter((x) => x in techBadges).map((tech, i) => (
+            <span
+              key={tech}
+              className={`absolute hidden rounded-full px-4 py-1.5 font-mono text-xs font-bold shadow-lg shadow-black/30 sm:block ${techBadges[tech]} ${badgePos[i]}`}
+            >
+              {tech}
+            </span>
+          ))}
+        </figure>
+      </div>
+
+      {/* nome gigante sobre o retrato, esmaecendo para baixo; alinhado ao mesmo container dos títulos */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-20 select-none">
+        <p
+          className="mx-auto max-w-page whitespace-nowrap bg-gradient-to-b from-white/75 via-white/30 to-transparent bg-clip-text px-6 text-left font-extrabold uppercase leading-[0.82] tracking-tighter text-transparent lg:px-8"
+          style={{ fontSize: 'min(8.6vw, 7.4rem)' }}
+        >
+          {profile.name}
+        </p>
       </div>
     </section>
   )

@@ -1,36 +1,39 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
+/** Etiqueta técnica: retangular, fina, em mono. */
 export function Chip({ children, tone = 'light' }: { children: ReactNode; tone?: 'light' | 'dark' }) {
-  const cls =
-    tone === 'dark'
-      ? 'border-white/15 bg-white/5 text-ice-200'
-      : 'border-ice-200 bg-white text-navy-700'
+  const cls = tone === 'dark' ? 'border-white/15 bg-white/[.04] text-ice-200' : 'border-white/15 bg-white/[.04] text-ice-200'
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium ${cls}`}>
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[11px] leading-5 ${cls}`}>
       {children}
     </span>
   )
 }
 
-const statusTone = {
-  production: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  wip: 'bg-sky-50 text-sky-700 ring-sky-200',
-  prototype: 'bg-amber-50 text-amber-700 ring-amber-200',
-  study: 'bg-slate-100 text-slate-600 ring-slate-200',
-  ended: 'bg-slate-100 text-slate-500 ring-slate-200',
+const statusDot = {
+  production: '#34D399',
+  wip: '#7CB4FF',
+  prototype: '#FBBF24',
+  study: '#8A99B3',
+  ended: '#8A99B3',
 } as const
 
-export function StatusBadge({ status, label }: { status: keyof typeof statusTone; label: string }) {
+/** Status em mono com um ponto colorido; herda a cor do texto do contexto. */
+export function StatusBadge({ status, label }: { status: keyof typeof statusDot; label: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${statusTone[status]}`}>
-      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+    <span className="label inline-flex items-center gap-2">
+      <span
+        aria-hidden
+        className="h-1.5 w-1.5 rounded-full"
+        style={status === 'ended' ? { border: `1px solid ${statusDot[status]}` } : { background: statusDot[status] }}
+      />
       {label}
     </span>
   )
 }
 
 /** Fade-in leve ao entrar na viewport (respeita prefers-reduced-motion via CSS). */
-export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
   useEffect(() => {
@@ -52,39 +55,42 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
     return () => io.disconnect()
   }, [])
   return (
-    <div ref={ref} className={`reveal ${shown ? 'reveal-in' : ''} ${className}`}>
+    <div ref={ref} className={`reveal ${shown ? 'reveal-in' : ''} ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
       {children}
     </div>
   )
 }
 
+/**
+ * Seção escura com eyebrow neon, título forte e um brilho de canto (só CSS).
+ * Conteúdo em coluna única, como num one-pager.
+ */
 export function Section({
   id,
-  eyebrow,
+  index,
   title,
-  tone = 'light',
+  glow = 'blue',
   children,
   intro,
 }: {
   id?: string
-  eyebrow?: string
+  index: string
   title: string
-  tone?: 'light' | 'ice' | 'dark'
+  glow?: 'blue' | 'cyan'
   children: ReactNode
   intro?: string
 }) {
-  const bg = tone === 'dark' ? 'bg-navy-900 text-white' : tone === 'ice' ? 'bg-ice-50 text-navy-900' : 'bg-white text-navy-900'
-  const eyebrowCls = tone === 'dark' ? 'text-accent' : 'text-accent-strong'
-  const introCls = tone === 'dark' ? 'text-ice-300' : 'text-slate2-500'
   return (
-    <section id={id} className={`${bg} scroll-mt-16 py-20 sm:py-28`}>
-      <div className="mx-auto max-w-page px-5 sm:px-8">
+    <section id={id} className={`relative isolate scroll-mt-20 overflow-hidden ${glow === 'blue' ? 'glow-blue' : 'glow-cyan'}`}>
+      <div className="relative z-10 mx-auto max-w-page px-6 py-12 sm:py-16 lg:px-8">
         <Reveal>
-          {eyebrow && <p className={`mb-3 text-xs font-semibold uppercase tracking-[0.18em] ${eyebrowCls}`}>{eyebrow}</p>}
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-          {intro && <p className={`mt-4 max-w-2xl text-base leading-relaxed ${introCls}`}>{intro}</p>}
+          <p className="eyebrow">
+            {index} · {title}
+          </p>
+          <h2 className="mt-5 max-w-3xl text-4xl leading-[1.05] sm:text-5xl">{title}</h2>
+          {intro && <p className="mt-5 max-w-2xl text-base leading-relaxed text-ice-300">{intro}</p>}
         </Reveal>
-        <div className="mt-12">{children}</div>
+        <div className="mt-8">{children}</div>
       </div>
     </section>
   )
@@ -121,12 +127,12 @@ export function TerminalWindow({ title, children }: { title: string; children: R
 }
 
 /**
- * Moldura padrão de uma demo: painel escuro com título e aviso de dados fictícios.
+ * Moldura padrão de uma demo: painel escuro com bordas retas e título de dados fictícios.
  * Use como wrapper raiz em cada demo.
  */
 export function DemoPanel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`overflow-hidden rounded-2xl border border-navy-600/60 bg-navy-900 p-4 text-white shadow-xl shadow-navy-900/20 sm:p-6 ${className}`}>
+    <div className={`overflow-hidden rounded-2xl border border-white/10 bg-navy-900 p-4 text-white sm:p-6 ${className}`}>
       {children}
     </div>
   )

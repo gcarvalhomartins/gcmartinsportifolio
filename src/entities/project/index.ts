@@ -1,5 +1,6 @@
 export { projects, projectBySlug } from './projects'
 export { ProjectCard } from './ProjectCard'
 export { ProjectCover } from './ProjectCover'
+export { ProjectLogo, hasLogo } from './ProjectLogo'
 export { FlowDiagram } from './FlowDiagram'
 export type { Project, Category, ProjectStatus } from './types'

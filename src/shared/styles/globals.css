@@ -1,9 +1,9 @@
 @font-face {
-  font-family: 'Inter Variable';
+  font-family: 'Manrope Variable';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('./fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  src: url('./fonts/manrope-latin-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
@@ -16,16 +16,21 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background: #060b16;
   }
   body {
-    @apply bg-white font-sans text-navy-900 antialiased;
-    font-feature-settings: 'cv11', 'ss01';
+    @apply bg-navy-950 font-sans text-ice-300 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold tracking-tight text-white;
   }
   ::selection {
-    @apply bg-accent/40 text-navy-900;
+    @apply bg-accent/30 text-white;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent-strong;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
   /*
    * Containers com rolagem horizontal precisam ser "positioned" para recortar filhos
@@ -39,43 +44,117 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-200;
   }
+  /* botão principal: azul-elétrico com brilho, como um letreiro aceso */
   .btn-primary {
-    @apply bg-white text-navy-900 hover:bg-ice-100;
+    @apply bg-accent-strong text-white shadow-[0_0_28px_-4px_rgba(76,134,255,.7)] hover:bg-[#6A9BFF] hover:shadow-[0_0_36px_-2px_rgba(76,134,255,.9)];
   }
   .btn-outline {
-    @apply border border-white/25 text-white hover:border-white/60 hover:bg-white/5;
+    @apply border border-white/15 bg-white/[.03] text-white hover:border-accent/60 hover:bg-white/[.06];
   }
   .btn-dark {
-    @apply bg-navy-900 text-white hover:bg-navy-700;
+    @apply bg-navy-800 text-white hover:bg-navy-700;
   }
-  .btn-outline-dark {
-    @apply border border-navy-900/20 text-navy-900 hover:border-navy-900/60 hover:bg-navy-900/5;
+  /* rótulo técnico: mono, pequeno, discreto */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em];
   }
+  /* eyebrow de seção: traço neon + texto */
+  .eyebrow {
+    @apply flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-2 w-2 rounded-full bg-accent;
+  }
+  /* cartão com borda iluminada (rim) */
+  .card {
+    @apply rounded-[18px] border border-white/10 bg-navy-800/60 transition-colors duration-300;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  .card-hover:hover {
+    border-color: rgba(61, 227, 255, 0.45);
+    box-shadow: 0 0 0 1px rgba(61, 227, 255, 0.12), 0 12px 40px -12px rgba(76, 134, 255, 0.45);
+  }
+  /* link com sublinhado fino que acende no hover */
+  .link-underline {
+    @apply underline decoration-1 underline-offset-[6px] transition-colors;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  }
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
+  /* texto em degradê ciano -> azul */
+  .text-neon {
+    background: linear-gradient(100deg, #3de3ff 0%, #4c86ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* brilhos de canto das seções (só CSS, sem imagem) */
+.glow-blue::before,
+.glow-cyan::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(70px);
+  opacity: 0.25;
+}
+.glow-blue::before {
+  right: -12rem;
+  top: -6rem;
+  background: radial-gradient(circle, rgba(76, 134, 255, 0.55), transparent 68%);
+}
+.glow-cyan::before {
+  left: -14rem;
+  bottom: -8rem;
+  background: radial-gradient(circle, rgba(61, 227, 255, 0.4), transparent 68%);
 }
 
 .reveal {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .reveal-in {
   opacity: 1;
   transform: none;
 }
 
+/*
+ * Movimento reduzido (preferência do sistema): sem deslocamento, blur, rolagem suave ou barra de
+ * rota, mas mantém fades curtos de opacidade para a navegação continuar com transição suave.
+ */
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .reveal {
-    opacity: 1;
     transform: none;
-    transition: none;
   }
-  * {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .animate-fade-up,
+  .animate-page-in {
+    animation-name: fade-only;
+  }
+  .animate-route-bar {
+    display: none;
+  }
+  .animate-float {
+    animation: none;
   }
 }

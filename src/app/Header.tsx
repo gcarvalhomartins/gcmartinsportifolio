@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '@/shared/i18n'
 import { Icon } from '@/shared/ui'
-import { sections, useGoToSection } from './nav'
+import { profile } from '@/shared/content/profile'
+import { sections, useGoToSection, useGoTop } from './nav'
 
 export function Header() {
   const { lang, setLang, ui } = useI18n()
   const goTo = useGoToSection()
+  const goTop = useGoTop()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -20,26 +22,33 @@ export function Header() {
   const solid = scrolled || open
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid ? 'border-b border-white/10 bg-navy-900/95 backdrop-blur' : 'border-b border-transparent bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-page items-center justify-between px-5 sm:px-8">
-        <Link to="/" className="group flex items-center gap-3" onClick={() => setOpen(false)} aria-label="Gabriel Martins">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-sm font-bold tracking-tight text-navy-900">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+      <div
+        className={`mx-auto max-w-page rounded-2xl border transition-colors duration-300 ${
+          solid ? 'border-white/15 bg-navy-900/90 backdrop-blur-md' : 'border-white/10 bg-navy-900/55 backdrop-blur-sm'
+        }`}
+      >
+      <div className="flex h-14 items-center justify-between px-4 lg:px-5">
+        <Link to="/" className="flex items-center gap-2 text-white" onClick={(e) => {
+            e.preventDefault()
+            setOpen(false)
+            goTop()
+          }}
+          aria-label="Gabriel Martins"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accent-strong text-sm font-extrabold text-navy-950">
             GM
           </span>
-          <span className="hidden text-sm font-medium text-white sm:block">Gabriel Martins</span>
+          <span className="hidden text-sm font-bold sm:block">Gabriel Martins</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="principal">
+        <nav className="hidden items-center gap-6 md:flex" aria-label="principal">
           {sections.map((id) => (
             <button
               key={id}
               type="button"
               onClick={() => goTo(id)}
-              className="rounded-full px-3.5 py-2 text-sm text-ice-300 transition-colors hover:bg-white/5 hover:text-white"
+              className="text-sm font-medium text-ice-300 transition-colors hover:text-white"
             >
               {ui.nav[id]}
             </button>
@@ -47,11 +56,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <div
-            className="flex items-center rounded-full border border-white/15 p-0.5 text-xs font-semibold"
-            role="group"
-            aria-label={ui.langToggle}
-          >
+          <div className="flex items-center rounded-full bg-white/[.06] p-0.5 text-xs font-bold" role="group" aria-label={ui.langToggle}>
             {(['pt', 'en'] as const).map((l) => (
               <button
                 key={l}
@@ -59,16 +64,19 @@ export function Header() {
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
                 className={`rounded-full px-2.5 py-1 uppercase transition-colors ${
-                  lang === l ? 'bg-white text-navy-900' : 'text-ice-300 hover:text-white'
+                  lang === l ? 'bg-white/15 text-white' : 'text-slate2-400 hover:text-white'
                 }`}
               >
                 {l}
               </button>
             ))}
           </div>
+          <a className="btn btn-primary hidden !px-4 !py-2 md:inline-flex" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            {ui.hero.ctaContact}
+          </a>
           <button
             type="button"
-            className="rounded-full p-2 text-white hover:bg-white/10 md:hidden"
+            className="rounded-lg p-2 text-white hover:bg-white/10 md:hidden"
             aria-label={ui.menu}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -79,7 +87,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-white/10 bg-navy-900 px-5 pb-4 pt-2 md:hidden" aria-label="mobile">
+        <nav className="border-t border-white/10 px-5 pb-4 pt-2 md:hidden" aria-label="mobile">
           {sections.map((id) => (
             <button
               key={id}
@@ -88,13 +96,14 @@ export function Header() {
                 setOpen(false)
                 goTo(id)
               }}
-              className="block w-full rounded-lg px-3 py-3 text-left text-base text-ice-200 hover:bg-white/5"
+              className="block w-full border-b border-white/10 py-3 text-left text-lg font-bold text-ice-200 last:border-0"
             >
               {ui.nav[id]}
             </button>
           ))}
         </nav>
       )}
+      </div>
     </header>
   )
 }

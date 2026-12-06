@@ -1,4 +1,5 @@
 import { Icon } from '@/shared/ui'
+import { ProjectLogo, hasLogo } from './ProjectLogo'
 import type { Project } from './types'
 
 /** Capa do projeto: imagem leve ou ícone sobre gradiente (sem arquivo de imagem). */
@@ -32,10 +33,10 @@ export function ProjectCover({ project, className = '' }: { project: Project; cl
         }}
       />
       <span
-        className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-navy-900/60"
+        className="relative flex h-24 w-24 items-center justify-center rounded-[26px] border border-white/15 bg-navy-950/70 shadow-[0_0_36px_-8px_currentColor]"
         style={{ color: hue }}
       >
-        <Icon name={cover.icon} size={30} />
+        {hasLogo(project.slug) ? <ProjectLogo slug={project.slug} size={58} /> : <Icon name={cover.icon} size={32} />}
       </span>
     </div>
   )

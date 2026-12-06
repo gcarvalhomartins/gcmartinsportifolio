@@ -5,12 +5,12 @@ import { skills } from '@/shared/content/profile'
 export function Stack() {
   const { t, ui } = useI18n()
   return (
-    <Section id="stack" eyebrow={ui.stack.eyebrow} title={ui.stack.title}>
+    <Section id="stack" index="03" title={ui.stack.title} glow="cyan">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((g) => (
           <Reveal key={g.items[0]}>
-            <div className="h-full rounded-2xl border border-ice-200 p-6">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate2-500">{t(g.title)}</h3>
+            <div className="card h-full p-6">
+              <h3 className="label !font-semibold text-accent">{t(g.title)}</h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {g.items.map((s) => (
                   <Chip key={s}>{s}</Chip>

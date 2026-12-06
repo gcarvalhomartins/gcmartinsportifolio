@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '@/shared/i18n'
-import { Section } from '@/shared/ui'
+import { Reveal, Section } from '@/shared/ui'
 import { ProjectCard, projects, type Category } from '@/entities/project'
 
 const order: Category[] = ['backend', 'cloud', 'data', 'fullstack', 'mobile', 'iot']
@@ -18,12 +18,12 @@ export function ProjectGrid() {
   const list = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter))
 
   const pill = (active: boolean) =>
-    `rounded-full border px-4 py-1.5 text-sm transition-colors ${
-      active ? 'border-white bg-white text-navy-900' : 'border-white/15 text-ice-300 hover:border-white/40 hover:text-white'
+    `rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
+      active ? 'border-accent-strong bg-accent-strong text-white shadow-[0_0_20px_-4px_rgba(76,134,255,.8)]' : 'border-white/15 text-ice-300 hover:border-accent/50 hover:text-white'
     }`
 
   return (
-    <Section id="projects" eyebrow={ui.projects.eyebrow} title={ui.projects.title} tone="dark" intro={ui.projects.intro}>
+    <Section id="projects" index="04" glow="blue" title={ui.projects.title} intro={ui.projects.intro}>
       <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="filtro">
         <button type="button" className={pill(filter === 'all')} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
           {ui.projects.all} · {projects.length}
@@ -37,8 +37,10 @@ export function ProjectGrid() {
           ))}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+        {list.map((p, i) => (
+          <Reveal key={p.slug} className="h-full" delay={(i % 3) * 90}>
+            <ProjectCard project={p} />
+          </Reveal>
         ))}
       </div>
     </Section>

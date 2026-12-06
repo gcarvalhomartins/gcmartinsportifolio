@@ -17,18 +17,22 @@ export function Contact() {
     }
   }
 
-  const link = 'inline-flex items-center gap-2 text-ice-200 transition-colors hover:text-white'
+  const link = 'inline-flex items-center gap-2 text-ice-200 transition-colors hover:text-accent'
 
   return (
-    <Section id="contact" eyebrow={ui.contact.eyebrow} title={ui.contact.title} tone="dark" intro={ui.contact.text}>
+    <Section id="contact" index="06" title={ui.contact.title} glow="blue" intro={ui.contact.text}>
       <div className="flex flex-col items-start gap-8">
         <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={`mailto:${profile.email}`}
-            className="break-all text-2xl font-semibold tracking-tight text-white underline decoration-white/20 underline-offset-8 transition-colors hover:decoration-accent sm:text-4xl"
-          >
+          <a href={`mailto:${profile.email}`} className="btn btn-primary break-all !px-7 !py-4 !text-base">
+            <Icon name="mail" size={18} />
             {profile.email}
           </a>
+          {profile.discord && (
+            <a href={profile.discord} target="_blank" rel="noopener noreferrer" className="btn btn-outline !px-7 !py-4 !text-base">
+              <Icon name="discord" size={18} />
+              {ui.contact.community}
+            </a>
+          )}
           <button type="button" onClick={copy} className="btn btn-outline" aria-live="polite">
             <Icon name={copied ? 'check' : 'copy'} size={16} />
             {copied ? ui.contact.copied : ui.contact.copy}

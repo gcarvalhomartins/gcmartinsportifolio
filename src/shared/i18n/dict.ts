@@ -3,7 +3,9 @@ const pt = {
   nav: { about: 'Sobre', experience: 'Experiência', stack: 'Stack', projects: 'Projetos', contact: 'Contato' },
   hero: {
     hello: 'Olá, eu sou',
-    role: 'Analista de Sistemas e Desenvolvedor Full Stack',
+    role: 'Forward Deployed Engineer (FDE)',
+    role2: 'Desenvolvedor Full Stack',
+    photoCaption: 'Gabriel Martins · Sinop, MT',
     ctaProjects: 'Ver projetos',
     ctaContact: 'Falar comigo',
     location: 'Sinop – MT, Brasil',
@@ -46,12 +48,13 @@ const pt = {
   contact: {
     title: 'Contato',
     eyebrow: 'Vamos conversar',
-    text: 'Aberto a conversas sobre desenvolvimento full stack, integrações com ERP, cloud e dados. Me chame por e-mail, LinkedIn ou GitHub.',
+    text: 'Aberto a conversas sobre desenvolvimento full stack, integrações com ERP, cloud e dados. Me chame por e-mail, LinkedIn ou GitHub, ou entre na minha comunidade no Discord.',
     email: 'E-mail',
     copy: 'Copiar',
     copied: 'Copiado!',
+    community: 'Comunidade no Discord',
   },
-  footer: { built: 'Feito com React, TypeScript e Tailwind. Hospedado no GitHub Pages.' },
+  footer: { built: 'Feito com React, TypeScript e Tailwind. Hospedado no GitHub Pages.', email: 'E-mail', social: 'Redes' },
   langToggle: 'Mudar idioma',
   menu: 'Menu',
 }
@@ -60,7 +63,9 @@ const en: typeof pt = {
   nav: { about: 'About', experience: 'Experience', stack: 'Stack', projects: 'Projects', contact: 'Contact' },
   hero: {
     hello: "Hi, I'm",
-    role: 'Systems Analyst and Full Stack Developer',
+    role: 'Forward Deployed Engineer (FDE)',
+    role2: 'Full Stack Developer',
+    photoCaption: 'Gabriel Martins · Sinop, MT',
     ctaProjects: 'See projects',
     ctaContact: 'Get in touch',
     location: 'Sinop – MT, Brazil',
@@ -103,12 +108,13 @@ const en: typeof pt = {
   contact: {
     title: 'Contact',
     eyebrow: "Let's talk",
-    text: 'Open to talk about full stack development, ERP integrations, cloud and data. Reach me by email, LinkedIn or GitHub.',
+    text: 'Open to talk about full stack development, ERP integrations, cloud and data. Reach me by email, LinkedIn or GitHub, or join my Discord community.',
     email: 'Email',
     copy: 'Copy',
     copied: 'Copied!',
+    community: 'Discord community',
   },
-  footer: { built: 'Built with React, TypeScript and Tailwind. Hosted on GitHub Pages.' },
+  footer: { built: 'Built with React, TypeScript and Tailwind. Hosted on GitHub Pages.', email: 'Email', social: 'Social' },
   langToggle: 'Change language',
   menu: 'Menu',
 }

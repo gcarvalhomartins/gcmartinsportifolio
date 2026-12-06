@@ -7,6 +7,7 @@ export const profile = {
   githubUser: 'gcarvalhomartins',
   linkedin: 'https://www.linkedin.com/in/gabriel-martins-3474a4182/',
   youtube: 'https://www.youtube.com/@Gmartinsdev',
+  discord: 'https://discord.gg/M9FKKgqVf',
   /** Coloque o PDF em public/ e informe o caminho (ex.: './GabrielMartins-CV.pdf'). */
   cv: '',
   photo: 'img/gabriel.webp',
@@ -22,7 +23,7 @@ export const pitch: L10n = {
   en: 'I build full stack systems: from distributed and serverless APIs on AWS to web and mobile interfaces, with data, ETL and ERP integrations.',
 }
 
-export const heroTech = ['Go', 'TypeScript', 'React', 'AWS', 'PostgreSQL', 'SAP']
+export const heroTech = ['Golang', 'TypeScript', 'React', 'AWS', 'PostgreSQL', 'SAP']
 
 export const stats:{ value: string; label: L10n }[] = [
   { value: '6', label: { pt: 'anos de experiência', en: 'years of experience' } },

@@ -12,19 +12,23 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       to={`/projetos/${project.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy-800/60 transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-navy-800"
+      className="card card-hover group flex h-full flex-col overflow-hidden"
     >
-      <ProjectCover project={project} className="aspect-[16/9] w-full border-b border-white/10" />
-      <div className="flex flex-1 flex-col p-5">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <StatusBadge status={project.status} label={ui.status[project.status]} />
+      <div className="relative">
+        <ProjectCover project={project} className="aspect-[16/9] w-full" />
+        <div className="absolute right-3 top-3 flex gap-1.5">
           {project.categories.slice(0, 2).map((c) => (
-            <span key={c} className="text-xs text-slate2-400">
+            <span key={c} className="rounded-md bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-navy-950">
               {ui.category[c]}
             </span>
           ))}
         </div>
-        <h3 className="text-lg font-semibold leading-snug tracking-tight text-white">{t(project.name)}</h3>
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="mb-3 text-ice-300">
+          <StatusBadge status={project.status} label={ui.status[project.status]} />
+        </div>
+        <h3 className="text-xl font-extrabold leading-snug text-white">{t(project.name)}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-ice-300">{t(project.tagline)}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {visible.map((s) => (
@@ -34,7 +38,7 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
           {extra > 0 && <Chip tone="dark">+{extra}</Chip>}
         </div>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+        <span className="mt-5 inline-flex items-center gap-1.5 self-start text-sm font-bold text-accent">
           {ui.projects.open}
           <Icon name="arrowRight" size={16} className="transition-transform group-hover:translate-x-1" />
         </span>
