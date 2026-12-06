@@ -3,7 +3,7 @@ const pt = {
   nav: { about: 'Sobre', experience: 'Experiência', stack: 'Stack', projects: 'Projetos', contact: 'Contato' },
   hero: {
     hello: 'Olá, eu sou',
-    role: 'Forward Deployed Engineer (FDE)',
+    role: 'Forward Deployed Engineer',
     role2: 'Desenvolvedor Full Stack',
     photoCaption: 'Gabriel Martins · Sinop, MT',
     ctaProjects: 'Ver projetos',
@@ -63,7 +63,7 @@ const en: typeof pt = {
   nav: { about: 'About', experience: 'Experience', stack: 'Stack', projects: 'Projects', contact: 'Contact' },
   hero: {
     hello: "Hi, I'm",
-    role: 'Forward Deployed Engineer (FDE)',
+    role: 'Forward Deployed Engineer',
     role2: 'Full Stack Developer',
     photoCaption: 'Gabriel Martins · Sinop, MT',
     ctaProjects: 'See projects',

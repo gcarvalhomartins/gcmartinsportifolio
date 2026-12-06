@@ -14,8 +14,8 @@ export const profile = {
 }
 
 export const summary: L10n = {
-  pt: 'Analista de sistemas e desenvolvedor full stack com 6 anos de experiência e base sólida em back-end: sistemas distribuídos escaláveis, aplicações em tempo real e soluções em nuvem orientadas a eventos. Atuo também com engenharia de dados, business intelligence, mobile e front-end, integrações com ERP e gestão de infraestrutura em nuvem, com bagagem em sistemas de baixo nível como embarcados e compiladores/interpretadores.',
-  en: 'Systems analyst and full stack developer with 6 years of experience and a solid back-end foundation: scalable distributed systems, real-time applications and event-driven cloud solutions. I also work with data engineering, business intelligence, mobile and front-end, ERP integrations and cloud infrastructure, with a background in lower-level systems such as embedded systems and compilers/interpreters.',
+  pt: 'Analista de sistemas e desenvolvedor full stack de nível pleno, com 6 anos de experiência e base sólida em back-end: sistemas distribuídos escaláveis, aplicações em tempo real e soluções em nuvem orientadas a eventos. Atuo também com engenharia de dados, business intelligence, mobile e front-end, integrações com ERP e gestão de infraestrutura em nuvem, com bagagem em sistemas de baixo nível como embarcados e compiladores/interpretadores.',
+  en: 'Systems analyst and mid-level (pleno) full stack developer with 6 years of experience and a solid back-end foundation: scalable distributed systems, real-time applications and event-driven cloud solutions. I also work with data engineering, business intelligence, mobile and front-end, ERP integrations and cloud infrastructure, with a background in lower-level systems such as embedded systems and compilers/interpreters.',
 }
 
 export const pitch: L10n = {
@@ -44,7 +44,7 @@ export interface Job {
 export const experience: Job[] = [
   {
     company: 'VF PAR',
-    role: { pt: 'Forward Deployed Engineer (FDE)', en: 'Forward Deployed Engineer (FDE)' },
+    role: { pt: 'Forward Deployed Engineer', en: 'Forward Deployed Engineer' },
     place: 'Sinop – MT',
     period: { pt: 'Jun 2026 – Atual', en: 'Jun 2026 – Present' },
     bullets: [
@@ -128,8 +128,8 @@ export const skills: SkillGroup[] = [
 
 export const education = {
   course: {
-    pt: 'Análise e Desenvolvimento de Sistemas (em andamento)',
-    en: 'Systems Analysis and Development (in progress)',
+    pt: 'Formado em Análise e Desenvolvimento de Sistemas',
+    en: 'Graduated in Systems Analysis and Development',
   } as L10n,
   school: 'Faculdade Martha Falcão — Manaus – AM',
   languages: [

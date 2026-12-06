@@ -24,7 +24,7 @@ export function Hero() {
         <div className="relative z-10 pb-6 lg:pb-[clamp(6rem,10vw,9rem)]">
           <p className="eyebrow animate-fade-up">{profile.name}</p>
           <h1 className="animate-fade-up mt-6 text-[2.1rem] font-extrabold uppercase leading-[1.04] [animation-delay:90ms] sm:text-5xl lg:text-[3.25rem]">
-            <span className="text-neon">Forward Deployed Engineer (FDE)</span>
+            <span className="text-neon">Forward Deployed Engineer</span>
             <br />
             {ui.hero.role2}
           </h1>

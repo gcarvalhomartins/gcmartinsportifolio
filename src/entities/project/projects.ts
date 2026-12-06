@@ -19,7 +19,7 @@ export const projects: Project[] = [
       pt: 'Case de cliente (anonimizado). ERP próprio que cobre contratos de locação, frota, manutenção e faturamento, e que envia faturas, pagamentos e notas de crédito ao SAP Business One por meio do Service Layer. Atuo como Forward Deployed Engineer, junto ao cliente, levando a solução do levantamento à produção.',
       en: 'Client case (anonymized). A custom ERP covering rental contracts, fleet, maintenance and billing, sending invoices, payments and credit notes to SAP Business One through the Service Layer. I work as a Forward Deployed Engineer, side by side with the client, taking the solution from discovery to production.',
     },
-    role: { pt: 'Forward Deployed Engineer (FDE)', en: 'Forward Deployed Engineer (FDE)' },
+    role: { pt: 'Forward Deployed Engineer', en: 'Forward Deployed Engineer' },
     status: 'production',
     categories: ['backend', 'fullstack'],
     stack: ['NestJS', 'TypeORM', 'PostgreSQL', 'BullMQ', 'SAP Service Layer', 'React', 'TanStack Query', 'Orval', 'Tailwind', 'Docker'],
