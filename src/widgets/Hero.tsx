@@ -6,10 +6,10 @@ import { useGoToSection } from '@/app/nav'
 
 /** Selos de tecnologia ao redor do retrato (cor própria no fundo). */
 const techBadges: Record<string, string> = {
-  Golang: 'bg-[#00ADD8] text-navy-950',
-  TypeScript: 'bg-[#3178C6] text-white',
-  React: 'bg-[#61DAFB] text-navy-950',
-  AWS: 'bg-[#FF9900] text-navy-950',
+  Golang: 'bg-[#00ADD8] text-[#060B16]',
+  TypeScript: 'bg-[#3178C6] text-snow',
+  React: 'bg-[#61DAFB] text-[#060B16]',
+  AWS: 'bg-[#FF9900] text-[#060B16]',
 }
 const badgePos = ['left-0 top-[30%]', 'right-0 top-[16%]', 'left-3 top-[58%]', 'right-1 top-[46%]']
 // quanto cada selo acompanha o mouse (px em x e y); valores e sinais diferentes dão profundidade

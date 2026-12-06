@@ -4,12 +4,14 @@ import { useI18n } from '@/shared/i18n'
 import { Icon } from '@/shared/ui'
 import { LogoMark } from '@/shared/ui/LogoMark'
 import { profile } from '@/shared/content/profile'
+import { useTheme } from '@/shared/theme/useTheme'
 import { sections, useGoToSection, useGoTop } from './nav'
 
 export function Header() {
   const { lang, setLang, ui } = useI18n()
   const goTo = useGoToSection()
   const goTop = useGoTop()
+  const { theme, toggle: toggleTheme } = useTheme()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -70,6 +72,15 @@ export function Header() {
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? ui.themeToggle.toDark : ui.themeToggle.toLight}
+            title={theme === 'light' ? ui.themeToggle.toDark : ui.themeToggle.toLight}
+            className="rounded-full bg-white/[.06] p-2 text-ice-200 transition-colors hover:bg-white/15 hover:text-white"
+          >
+            <Icon name={theme === 'light' ? 'moon' : 'sun'} size={16} />
+          </button>
           <a className="btn btn-primary hidden !px-4 !py-2 md:inline-flex" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
             {ui.hero.ctaContact}
           </a>

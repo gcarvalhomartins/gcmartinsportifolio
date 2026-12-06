@@ -12,7 +12,7 @@ export function Chip({ children, tone = 'light' }: { children: ReactNode; tone?:
 
 const statusDot = {
   production: '#34D399',
-  wip: '#7CB4FF',
+  wip: '#4C86FF',
   prototype: '#FBBF24',
   study: '#8A99B3',
   ended: '#8A99B3',

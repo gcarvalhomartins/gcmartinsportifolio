@@ -16,7 +16,7 @@ export function ProjectCard({ project }: { project: Project }) {
     >
       <div className="relative">
         <ProjectCover project={project} className="aspect-[16/9] w-full" />
-        <div className="absolute right-3 top-3 flex gap-1.5">
+        <div className="theme-dark absolute right-3 top-3 flex gap-1.5">
           {project.categories.slice(0, 2).map((c) => (
             <span key={c} className="rounded-md bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-navy-950">
               {ui.category[c]}

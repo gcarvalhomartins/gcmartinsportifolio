@@ -19,7 +19,7 @@ export function ProjectGrid() {
 
   const pill = (active: boolean) =>
     `rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
-      active ? 'border-accent-strong bg-accent-strong text-white shadow-[0_0_20px_-4px_rgba(76,134,255,.8)]' : 'border-white/15 text-ice-300 hover:border-accent/50 hover:text-white'
+      active ? 'border-accent-strong bg-accent-strong text-snow shadow-[0_0_20px_-4px_rgba(76,134,255,.8)]' : 'border-white/15 text-ice-300 hover:border-accent/50 hover:text-white'
     }`
 
   return (

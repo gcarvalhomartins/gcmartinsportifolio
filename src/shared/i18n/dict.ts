@@ -56,6 +56,7 @@ const pt = {
   },
   footer: { built: 'Feito com React, TypeScript e Tailwind. Hospedado no GitHub Pages.', email: 'E-mail', social: 'Redes' },
   langToggle: 'Mudar idioma',
+  themeToggle: { toLight: 'Mudar para tema claro', toDark: 'Mudar para tema escuro' },
   menu: 'Menu',
 }
 
@@ -116,6 +117,7 @@ const en: typeof pt = {
   },
   footer: { built: 'Built with React, TypeScript and Tailwind. Hosted on GitHub Pages.', email: 'Email', social: 'Social' },
   langToggle: 'Change language',
+  themeToggle: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
   menu: 'Menu',
 }
 

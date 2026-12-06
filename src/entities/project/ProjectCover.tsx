@@ -7,7 +7,7 @@ export function ProjectCover({ project, className = '' }: { project: Project; cl
   const { cover, hue } = project
   if (cover.kind === 'image') {
     return (
-      <div className={`flex items-center justify-center overflow-hidden bg-black ${className}`}>
+      <div className={`theme-dark flex items-center justify-center overflow-hidden bg-black ${className}`}>
         <img
           src={`${import.meta.env.BASE_URL}${cover.src}`}
           alt=""
@@ -21,7 +21,7 @@ export function ProjectCover({ project, className = '' }: { project: Project; cl
   return (
     <div
       aria-hidden
-      className={`relative flex items-center justify-center overflow-hidden ${className}`}
+      className={`theme-dark relative flex items-center justify-center overflow-hidden ${className}`}
       style={{ background: `linear-gradient(135deg, ${hue}33 0%, #0F1B33 70%)` }}
     >
       <div

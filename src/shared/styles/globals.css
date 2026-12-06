@@ -8,6 +8,54 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/*
+ * Temas. Os componentes usam classes como text-white / bg-navy-950; aqui elas passam a apontar para
+ * variáveis, então o tema claro só redefine a paleta. `.theme-dark` fixa o escuro dentro de um bloco
+ * (as demos dos projetos e as capas ficam sempre escuras, como telas de outro produto).
+ */
+:root,
+.theme-dark {
+  --c-ink: 255 255 255;
+  --navy-950: 6 11 22;
+  --navy-900: 10 18 32;
+  --navy-800: 15 26 48;
+  --navy-700: 22 36 71;
+  --navy-600: 30 49 96;
+  --navy-500: 42 67 128;
+  --ice-50: 246 248 251;
+  --ice-100: 235 241 249;
+  --ice-200: 216 226 240;
+  --ice-300: 185 200 221;
+  --slate2-400: 138 153 179;
+  --slate2-500: 91 107 134;
+  --slate2-600: 67 82 107;
+  --accent: 61 227 255;
+  --accent-strong: 76 134 255;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --c-ink: 15 23 42;
+  --navy-950: 243 246 252;
+  --navy-900: 255 255 255;
+  --navy-800: 255 255 255;
+  --navy-700: 226 233 245;
+  --navy-600: 203 214 235;
+  --navy-500: 160 177 212;
+  --ice-50: 15 23 42;
+  --ice-100: 15 23 42;
+  --ice-200: 30 41 59;
+  --ice-300: 51 65 85;
+  --slate2-400: 90 104 128;
+  --slate2-500: 120 133 155;
+  --slate2-600: 148 160 180;
+  --accent: 8 145 178;
+  --accent-strong: 37 99 235;
+  color-scheme: light;
+}
+.theme-dark {
+  color: rgb(var(--ice-300));
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -16,7 +64,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    background: #060b16;
+    background: rgb(var(--navy-950));
   }
   body {
     @apply bg-navy-950 font-sans text-ice-300 antialiased;
@@ -48,7 +96,7 @@
   }
   /* botão principal: azul-elétrico com brilho, como um letreiro aceso */
   .btn-primary {
-    @apply bg-accent-strong text-white shadow-[0_0_28px_-4px_rgba(76,134,255,.7)] hover:bg-[#6A9BFF] hover:shadow-[0_0_36px_-2px_rgba(76,134,255,.9)];
+    @apply bg-accent-strong text-snow shadow-[0_0_28px_-4px_rgba(76,134,255,.7)] hover:bg-[#6A9BFF] hover:shadow-[0_0_36px_-2px_rgba(76,134,255,.9)];
   }
   .btn-outline {
     @apply border border-white/15 bg-white/[.03] text-white hover:border-accent/60 hover:bg-white/[.06];
@@ -87,7 +135,7 @@
   }
   /* texto em degradê ciano -> azul */
   .text-neon {
-    background: linear-gradient(100deg, #3de3ff 0%, #4c86ff 100%);
+    background: linear-gradient(100deg, rgb(var(--accent)) 0%, rgb(var(--accent-strong)) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -180,4 +228,21 @@
   .animate-float {
     animation: none;
   }
+}
+
+/* tema claro: cartões brancos com sombra suave, brilhos de canto mais discretos */
+:root[data-theme='light'] .card {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 28px -14px rgba(15, 23, 42, 0.18);
+}
+:root[data-theme='light'] .card-hover:hover {
+  border-color: rgba(8, 145, 178, 0.5);
+  box-shadow: 0 0 0 1px rgba(8, 145, 178, 0.14), 0 14px 36px -14px rgba(37, 99, 235, 0.35);
+}
+:root[data-theme='light'] .glow-blue::before,
+:root[data-theme='light'] .glow-cyan::before {
+  opacity: 0.12;
+}
+:root[data-theme='light'] .btn-primary {
+  box-shadow: 0 8px 24px -8px rgba(37, 99, 235, 0.55);
 }

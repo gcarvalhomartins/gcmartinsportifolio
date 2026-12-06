@@ -4,29 +4,32 @@ export default {
   theme: {
     extend: {
       colors: {
+        // paleta por variáveis CSS (ver globals.css): escuro por padrão, claro com data-theme="light"
+        white: 'rgb(var(--c-ink) / <alpha-value>)', // "tinta": branco no escuro, azul-marinho no claro
+        snow: '#ffffff', // branco fixo (texto sobre cores sólidas)
         navy: {
-          950: '#060B16',
-          900: '#0A1220',
-          800: '#0F1A30',
-          700: '#162447',
-          600: '#1E3160',
-          500: '#2A4380',
+          950: 'rgb(var(--navy-950) / <alpha-value>)',
+          900: 'rgb(var(--navy-900) / <alpha-value>)',
+          800: 'rgb(var(--navy-800) / <alpha-value>)',
+          700: 'rgb(var(--navy-700) / <alpha-value>)',
+          600: 'rgb(var(--navy-600) / <alpha-value>)',
+          500: 'rgb(var(--navy-500) / <alpha-value>)',
         },
         ice: {
-          50: '#F6F8FB',
-          100: '#EBF1F9',
-          200: '#D8E2F0',
-          300: '#B9C8DD',
+          50: 'rgb(var(--ice-50) / <alpha-value>)',
+          100: 'rgb(var(--ice-100) / <alpha-value>)',
+          200: 'rgb(var(--ice-200) / <alpha-value>)',
+          300: 'rgb(var(--ice-300) / <alpha-value>)',
         },
         slate2: {
-          400: '#8A99B3',
-          500: '#5B6B86',
-          600: '#43526B',
+          400: 'rgb(var(--slate2-400) / <alpha-value>)',
+          500: 'rgb(var(--slate2-500) / <alpha-value>)',
+          600: 'rgb(var(--slate2-600) / <alpha-value>)',
         },
         // neon: acento ciano e azul-elétrico, como o brilho de um letreiro
         accent: {
-          DEFAULT: '#3DE3FF',
-          strong: '#4C86FF',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          strong: 'rgb(var(--accent-strong) / <alpha-value>)',
         },
       },
       fontFamily: {

@@ -98,11 +98,13 @@ export function ProjectPage() {
             <p className="text-xs text-slate2-400">{ui.projects.demoNote}</p>
           </div>
           {Demo ? (
-            <DemoBoundary label={ui.projects.notFound}>
-              <Suspense fallback={<DemoFallback />}>
-                <Demo />
-              </Suspense>
-            </DemoBoundary>
+            <div className="theme-dark">
+              <DemoBoundary label={ui.projects.notFound}>
+                <Suspense fallback={<DemoFallback />}>
+                  <Demo />
+                </Suspense>
+              </DemoBoundary>
+            </div>
           ) : null}
         </div>
       </section>
